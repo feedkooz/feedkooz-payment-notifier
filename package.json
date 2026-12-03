@@ -1,0 +1,17 @@
+{
+  "name": "feedkooz-payment-notifier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker for authenticating and notifying FeedKooz manual balance requests via Telegram.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
