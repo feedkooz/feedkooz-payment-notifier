@@ -1,0 +1,26 @@
+name = "feedkooz-payment-notifier"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Replace with your Firebase Project ID
+FIREBASE_PROJECT_ID = "your-feedkooz-project-id"
+
+# Comma-separated list of exact allowed frontend origins (no trailing slashes, no wildcards)
+ALLOWED_ORIGINS = "https://feedkooz.com,https://www.feedkooz.com,https://feedkooz.github.io,http://localhost,https://localhost,http://localhost:3000,http://localhost:5173,http://localhost:5500,http://localhost:8080,http://localhost:8100,http://localhost:8000,http://localhost:9000,http://localhost:4200,http://127.0.0.1,http://127.0.0.1:3000,http://127.0.0.1:5173,http://127.0.0.1:5500,http://127.0.0.1:8080,http://127.0.0.1:8100,http://127.0.0.1:8000,http://127.0.0.1:9000,http://127.0.0.1:4200,http://10.0.2.2,http://10.0.2.2:3000,http://10.0.2.2:8080,capacitor://localhost,ionic://localhost,http://localhost:*,https://localhost:*"
+
+# KV Namespace for notification idempotency (prevents duplicate Telegram messages on retries)
+# Create with: npx wrangler kv namespace create NOTIFIED_REQUESTS
+[[kv_namespaces]]
+binding = "NOTIFIED_REQUESTS"
+id = "074959ac1bf8462382bdb5468edb3227"
+
+# ==============================================================================
+# REQUIRED CLOUDFLARE WORKER SECRETS (NEVER hardcode these in wrangler.toml):
+# Run these commands in your terminal before deploying:
+#
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_CHAT_ID
+#   npx wrangler secret put FIREBASE_CLIENT_EMAIL
+#   npx wrangler secret put FIREBASE_PRIVATE_KEY
+# ==============================================================================
